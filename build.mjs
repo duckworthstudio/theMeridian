@@ -1,5 +1,6 @@
 import {readFileSync as R,writeFileSync as W,mkdirSync as M,cpSync,rmSync} from "node:fs";
 import {dirname} from "node:path";
+import {createHash} from "node:crypto";
 import {legal} from "./legal.mjs";
 import {heroAttrs,heroPh,sz,liteVideo,videoLd} from "./extras.mjs";
 import {SKJS,SK} from "./skeleton.mjs";
@@ -33,6 +34,11 @@ if(PID){try{
 if(source=="sample")({posts,videos,jobs}=JSON.parse(R("content/sample.json","utf8")));
 posts=posts.filter(p=>CAT[p.category]).map(p=>{const html=source=="sanity"?ptHtml(p.body):mdBody(p.body),text=html.replace(/<[^>]+>/g," ");return{...p,cat:p.category,html,text,min:p.readTime||Math.max(1,Math.round(text.split(/\s+/).length/200)),upd:p._updatedAt||p.publishedAt,author:p.author||{name:C.name+" Team"}}}).sort((a,b)=>new Date(b.publishedAt)-new Date(a.publishedAt));
 videos=(videos||[]).filter(v=>CAT[v.category]);jobs=jobs||[];
+// Version represents the exact published stories included in this build.
+const LIVE_VERSION=createHash("sha256").update(JSON.stringify(
+  posts.map(p=>[p.slug,p._updatedAt||p.publishedAt]).sort((a,b)=>a[0].localeCompare(b[0]))
+)).digest("hex");
+out("content-version.json",JSON.stringify({version:LIVE_VERSION}));
 
 /* ---------- parts ---------- */
 const ld=o=>`<script type="application/ld+json">${JSON.stringify(o).replace(/</g,"\\u003c")}</script>`;
@@ -59,7 +65,7 @@ const shell=({path,title,desc,cur="",body,img,type="website",json=[],noindex=fal
 <div><h4>Legal</h4><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Use</a><a href="/affiliate-disclosure/">Affiliate disclosure</a><a href="#" data-cookies>Cookie settings</a></div></div>
 <div class="copy"><span>© ${new Date().getFullYear()} ${esc(C.legalName)}. All rights reserved.</span><span>${esc(C.address)}</span></div></div></footer>
 <dialog id="sub"><form method="dialog"><button class="x" aria-label="Close">×</button></form><h2 class="serif">Subscribe to ${esc(C.name)}</h2><p class="lead">New stories and videos in your inbox every week. Free, and you can leave any time.</p><form class="af" ${nlAttr}><label>Email address<input type="email" name="email" autocomplete="email" required></label><button class="btn">Subscribe</button></form></dialog>
-<div id="toast" role="status"></div><script src="/assets/app.js" defer></script></body></html>`};
+<div id="toast" role="status"></div><script src="/assets/app.js" defer></script><script src="/assets/live.js" data-version="${LIVE_VERSION}" defer></script></body></html>`};
 const page=(path,o)=>{out(path.replace(/\/$/,"")+"/index.html",shell({path,...o}))};
 const col=c=>CAT[c]?.color||"#b8ad9c";
 const thumb=(p,w=500)=>`<a class="ph" style="--c:${col(p.cat)}" href="/posts/${p.slug}/" tabindex="-1" aria-hidden="true">${p.image?`<img src="${esc(sz(p.image,w))}" alt="${esc(p.imageAlt||"")}" loading="lazy" width="${w}" height="${Math.round(w*.66)}">`:""}</a>`;
