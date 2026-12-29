@@ -1,15 +1,25 @@
-
 (() => {
   "use strict";
 
   const CHECK_INTERVAL = 10000;
   const VERSION_URL = "/content-version.json";
 
-  let currentVersion = null;
+  const script = document.querySelector(
+    'script[src*="live.js"]'
+  );
+
+  const pageVersion = script?.dataset.version;
+
+  if (!pageVersion) {
+    console.warn("Page version not found");
+    return;
+  }
+
   let checking = false;
+  let reloading = false;
 
   async function checkForUpdates() {
-    if (document.hidden || checking) return;
+    if (document.hidden || checking || reloading) return;
 
     checking = true;
 
@@ -23,15 +33,9 @@
 
       const data = await response.json();
 
-      if (!data.version) return;
-
-      if (currentVersion === null) {
-        currentVersion = data.version;
-        return;
-      }
-
-      if (data.version !== currentVersion) {
-        location.reload();
+      if (data.version && data.version !== pageVersion) {
+        reloading = true;
+        window.location.reload();
       }
     } catch (error) {
       console.warn("Automatic update check failed:", error);
