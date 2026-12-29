@@ -1,0 +1,104 @@
+{
+ "name": "The Meridian",
+ "legalName": "The Meridian",
+ "tagline": "Ideas worth your attention",
+ "description": "Independent stories on technology, business, fashion, culture and politics, with videos and jobs for curious readers in Kenya and across Africa.",
+ "url": "https://themeridian-blog.pages.dev",
+ "email": "duckworthstudio.ai@gmail.com",
+ "address": "Nairobi, Kenya",
+ "lang": "en",
+ "twitter": "",
+ "socials": {
+  "x": "",
+  "facebook": "",
+  "instagram": "",
+  "youtube": "",
+  "tiktok": "",
+  "linkedin": "",
+  "whatsapp": "",
+  "telegram": ""
+ },
+ "categories": [
+  {
+   "slug": "technology",
+   "name": "Technology",
+   "color": "#b8ad9c",
+   "desc": "Gadgets, AI, apps and the ideas shaping the digital world."
+  },
+  {
+   "slug": "business",
+   "name": "Business",
+   "color": "#8a7a66",
+   "desc": "Startups, money, work and the economy, explained clearly."
+  },
+  {
+   "slug": "fashion",
+   "name": "Fashion",
+   "color": "#c7bba7",
+   "desc": "Trends, designers and style advice for real wardrobes."
+  },
+  {
+   "slug": "culture",
+   "name": "Culture",
+   "color": "#6f6451",
+   "desc": "Music, film, art and the people shaping how we live."
+  },
+  {
+   "slug": "politics",
+   "name": "Politics",
+   "color": "#7c8a6e",
+   "desc": "Explainers and analysis on government, policy and elections."
+  }
+ ],
+ "verify": {
+  "google": "",
+  "bing": "",
+  "yandex": "",
+  "baidu": "",
+  "naver": "",
+  "pinterest": "",
+  "facebook": ""
+ },
+ "analytics": {
+  "cloudflareToken": "",
+  "ga4": ""
+ },
+ "ads": {
+  "enabled": false,
+  "adsenseClient": "",
+  "slots": {
+   "top": "",
+   "inArticle": "",
+   "sidebar": ""
+  },
+  "scripts": []
+ },
+ "adsTxt": [],
+ "forms": {
+  "contact": "/api/contact",
+  "newsletter": "/api/subscribe"
+ },
+ "affiliateDomains": [
+  "amazon.com",
+  "amzn.to",
+  "jumia.co.ke",
+  "jumia.com",
+  "aliexpress.com",
+  "booking.com",
+  "travelstart.co.ke",
+  "truehost.co.ke",
+  "hostinger.com",
+  "namecheap.com"
+ ],
+ "giscus": {
+  "repo": "",
+  "repoId": "",
+  "category": "",
+  "categoryId": ""
+ },
+ "indexnowKey": "",
+ "sanity": {
+  "projectId": "02k4k7fy"
+ },
+ "heroImage": "https://picsum.photos/seed/meridian-hero/1920/900"
+}
