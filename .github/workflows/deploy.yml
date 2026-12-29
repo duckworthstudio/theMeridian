@@ -4,10 +4,19 @@ on:
   push:
     branches:
       - main
+
   workflow_dispatch:
+
+  repository_dispatch:
+    types:
+      - sanity-publish
 
 permissions:
   contents: read
+
+concurrency:
+  group: meridian-deployment
+  cancel-in-progress: false
 
 jobs:
   deploy:
@@ -26,7 +35,7 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Build website
+      - name: Build website from latest Sanity content
         run: npm run build
 
       - name: Deploy to Cloudflare Pages
