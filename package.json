@@ -1,1 +1,1 @@
-{"name":"the-meridian","private":true,"type":"module","engines":{"node":">=18"},"scripts":{"build":"node build.mjs","indexnow":"node scripts/indexnow.mjs"}}
+{"name":"the-meridian","private":true,"type":"module","engines":{"node":">=18"},"scripts":{"build":"node build.mjs","indexnow":"node scripts/indexnow.mjs"},"devDependencies":{"wrangler":"^4.177.0"}}
