@@ -1,3 +1,4 @@
+
 (() => {
   "use strict";
 
@@ -45,7 +46,6 @@
   }
 
   checkForUpdates();
-
   setInterval(checkForUpdates, CHECK_INTERVAL);
 
   document.addEventListener("visibilitychange", () => {
