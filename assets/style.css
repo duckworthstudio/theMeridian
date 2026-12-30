@@ -281,3 +281,50 @@ html.menu-open #ck{display:none}
 
 
 .vid-single,.vid-grid{width:100%;margin:1.6em 0}.vid-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.vid-item{position:relative;width:100%;aspect-ratio:16/9;background:#161d18;border-radius:4px;overflow:hidden;cursor:pointer}.vid-item.is-loading{background:linear-gradient(90deg,#1b241e 25%,#28362d 50%,#1b241e 75%);background-size:200% 100%;animation:vsh 1.3s infinite}@keyframes vsh{0%{background-position:200% 0}100%{background-position:-200% 0}}.vid-item img,.vid-item video,.vid-item iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;object-fit:cover}.vid-item.is-side iframe,.vid-item.is-side video{pointer-events:none}.vid-play{position:absolute;inset:0;margin:auto;width:58px;height:58px;border-radius:50%;background:rgba(0,0,0,.55);border:2px solid rgba(255,255,255,.85);color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;padding-left:3px;z-index:2;pointer-events:none;transition:transform .2s,background .2s}.vid-item:hover .vid-play{transform:scale(1.08);background:rgba(0,0,0,.78)}.vid-err{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:18px;text-align:center;background:#161d18;color:#f7f5f0;font:400 14px/1.45 var(--sans);z-index:3}.vid-err a{color:#9fd4b0;text-decoration:underline;font-weight:600}.vid-grid[data-n="3"] .vid-item.is-featured,.vid-grid[data-n="5"] .vid-item.is-featured{grid-column:1 / -1;order:2}.vid-grid[data-n="3"] .vid-item.is-side,.vid-grid[data-n="5"] .vid-item.is-side{order:1}.vid-grid:not([data-n="3"]):not([data-n="5"]) .vid-item.is-featured{grid-column:1 / -1;order:-1}@media(max-width:600px){.vid-grid{grid-template-columns:1fr}}
+
+
+
+
+/* ===== PERMANENT ARTICLE OVERFLOW FIX ===== */
+
+/* Keep article inside the screen */
+.story,
+.story .body {
+    min-width: 0;
+    width: 100%;
+}
+
+/* Automatically wrap long URLs and text */
+.story .body,
+.story .body p,
+.story .body a,
+.story .body li,
+.story .body span,
+.story .body h2,
+.story .body h3,
+.story .body blockquote,
+.story .body figcaption {
+    overflow-wrap: anywhere;
+    word-wrap: break-word;
+    white-space: normal;
+}
+
+/* Prevent headings from resisting wrapping */
+.story .body h2,
+.story .body h3 {
+    text-wrap: pretty;
+}
+
+/* Keep article media inside its container */
+.story .body img,
+.story .body video,
+.story .body iframe {
+    max-width: 100%;
+}
+
+/* Prevent long links inside tables breaking the page */
+.story .body td,
+.story .body th {
+    overflow-wrap: anywhere;
+    word-wrap: break-word;
+}
