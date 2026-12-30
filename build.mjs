@@ -6,7 +6,7 @@ import {heroAttrs,heroPh,sz,liteVideo,videoLd} from "./extras.mjs";
 import {SKJS,SK} from "./skeleton.mjs";
 import {makeMd} from "./richmd.mjs";
 const C=JSON.parse(R("site.config.json","utf8"));
-const SITE=(process.env.SITE_URL||C.url).replace(/\/$/,"");
+const SITE="https://themeridian-media.pages.dev";
 const PID=process.env.SANITY_PROJECT_ID||C.sanity.projectId,DS=process.env.SANITY_DATASET||"production";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const abs=p=>/^https?:/.test(p)?p:SITE+p;
